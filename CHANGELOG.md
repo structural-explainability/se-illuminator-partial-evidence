@@ -10,6 +10,10 @@ The format is based on **[Keep a Changelog](https://keepachangelog.com/en/1.1.0/
 
 ## [Unreleased]
 
+### Added
+
+- Persistence R5.7 investigation with four class limits, an accessible comparison table, and a standalone HTML export via `--class-limit`.
+
 ---
 
 ## [0.1.0] - 2026-12-20

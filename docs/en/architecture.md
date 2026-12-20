@@ -1,5 +1,7 @@
 # Architecture
 
+## Operational Identity
+
 Domain applications supply the admissible completions and their divergence witnesses.
 The illuminator counts completions with a witness and intersects the witness sets using stable identifiers.
 Only the supplied possibilities enter the comparison.
@@ -21,3 +23,10 @@ The illuminator transcribes the two reported cases and displays the observations
 The originating investigation establishes the closed domain and the failure criterion.
 The comparison is computational evidence for this finite example.
 It does not constitute a formal proof.
+
+## Persistence
+
+The [Persistence scenario](https://github.com/structural-explainability/se-theory-persistence/blob/main/src/se_theory_persistence/models/z3/scenarios/class_limit.toml) supplies the three items, the two distinctions, and the two-class constraint.
+The example lists the two groupings consistent with the distinctions before imposing a limit.
+Changing the limit filters those groupings without changing the evidence.
+The one-class case has no admissible grouping and yields no judgment about the endpoints.

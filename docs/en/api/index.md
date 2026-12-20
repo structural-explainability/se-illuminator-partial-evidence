@@ -11,3 +11,5 @@ The illuminator cannot infer that no admissible completion exists from missing i
 Only the source investigation can establish completeness.
 
 ::: se_illuminator_partial_evidence.investigation
+
+::: se_illuminator_partial_evidence.class_limit

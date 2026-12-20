@@ -2,6 +2,15 @@
 
 Investigate which conclusions and witnesses persist across admissible completions of partial evidence.
 
+## Investigations
+
+| Investigation | What changes? | What can you learn? |
+| --- | --- | --- |
+| [Operational Identity · Experiment 04](two-step.html) | Try a missing value. | The audit can fail even when its failing step remains unknown. |
+| [Persistence · R5.7](class-limit.html) | Limit the number of classes. | An added constraint can settle an open judgment or rule out every grouping. |
+
+## Operational Identity
+
 > Can we know a step diverges without knowing which step?
 
 Consider three records in sequence.
@@ -20,4 +29,13 @@ The illuminator compares the reported results without rerunning the solver.
 The failure is determined, while the failing step remains undetermined until the middle value is observed.
 
 [Explore the interactive example](two-step.html) in your browser.
-Follow the [commands](commands.md) to regenerate it or see the [API](api/index.md) to supply your own completions.
+
+## Persistence
+
+> When must 0 and 2 share a class?
+
+Item 1 must be separate from 0 and 2.
+Try the [class-limit investigation](class-limit.html) with at most two classes, then with just one.
+The recorded distinctions stay fixed as you change the assumption.
+
+See the [commands](commands.md) to regenerate either page and the [API](api/index.md) for Python use.

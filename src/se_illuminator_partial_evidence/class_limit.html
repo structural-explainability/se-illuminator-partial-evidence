@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When must two items share a class? · Persistence R5.7</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#f6f8fb,#10151e);
+  --card: light-dark(#fff,#19212d);
+  --ink: light-dark(#172439,#eff4fc);
+  --muted: light-dark(#52637b,#b3c1d5);
+  --line: light-dark(#d9e0eb,#394759);
+  --blue: light-dark(#165bac,#91c6ff);
+  --ice: light-dark(#edf5ff,#183552);
+  --rust: light-dark(#a0390c,#ffb58d);
+  --sand: light-dark(#fff1e5,#462a20);
+}
+* { box-sizing:border-box }
+body { margin:0; font:1rem/1.5 system-ui,sans-serif; background:var(--paper); color:var(--ink) }
+main { margin:auto; max-width:68rem; padding:clamp(.85rem,3vw,2rem) }
+header,.bar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.5rem }
+header,.tag { font-size:.76rem; letter-spacing:.09em; font-weight:700; text-transform:uppercase; color:var(--muted) }
+header b,.tag,a { color:var(--blue) }
+h1 { margin:.55rem 0; font-size:clamp(1.65rem,3.6vw,2.45rem); line-height:1.14; letter-spacing:-.035em }
+h2,h3,p { margin:0 }
+h2 { font-size:1.15rem }
+h3 { font-size:1rem; margin:.8rem 0 .25rem }
+p { max-width:78ch }
+.lead { color:var(--muted); font-size:1.06rem }
+.panel,details { background:var(--card); border:1px solid var(--line); border-radius:.85rem; margin-top:1rem; padding:clamp(.9rem,2.5vw,1.5rem) }
+fieldset { margin:0; padding:0; min-width:0; border:0 }
+legend { font-weight:700; padding:0; margin-bottom:.6rem }
+.controls { display:flex; gap:.4rem; flex-wrap:wrap; align-items:center }
+label { display:flex; align-items:center; gap:.5rem; padding:.55rem .85rem; border:1px solid var(--line); border-radius:.55rem; cursor:pointer; font-weight:600; min-height:44px }
+input { position:absolute; opacity:0; width:1px; height:1px }
+input:checked+label { color:var(--blue); border-color:var(--blue); background:var(--ice); box-shadow:inset 0 0 0 1px var(--blue) }
+label::before { content:""; width:.65rem; height:.65rem; border:2px solid currentColor; border-radius:50% }
+input:checked+label::before { background:currentColor; box-shadow:inset 0 0 0 2px var(--ice) }
+input:focus-visible+label,summary:focus-visible,a:focus-visible { outline:3px solid var(--blue); outline-offset:3px }
+label:hover { border-color:var(--blue) }
+
+.view { display:none; order:1; flex:1 1 100%; min-width:0 }
+input:checked+label+.view { display:block }
+.pair { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin:1rem 0 }
+article,.reading { border:1px solid var(--line); border-radius:.7rem; padding:1rem }
+article h3 { margin:0 }
+strong { color:var(--blue); font-size:.9rem }
+.no { border-style:dashed; background:var(--paper) }
+.no strong { color:var(--rust) }
+.diagram,.group,.facts { display:flex; gap:.6rem; align-items:center; justify-content:center }
+.diagram { margin:1.3rem 0 }
+.group { padding:.55rem; background:var(--ice); border:2px solid var(--blue); border-radius:2rem }
+.group b { border-radius:50%; background:var(--blue); color:var(--card); display:grid; place-items:center; width:2rem; height:2rem }
+.no .group { background:transparent; border-color:var(--muted) }
+.no .group b { background:var(--muted) }
+small,footer { color:var(--muted) }
+.facts { flex-wrap:wrap; justify-content:start; margin-top:1rem }
+.facts b { background:var(--card); border:1px solid var(--line); padding:.4rem .8rem; border-radius:.4rem }
+.reading { background:var(--ice); border-left:4px solid var(--blue) }
+.reading span { color:var(--blue); font-weight:650; font-size:.9rem }
+#c1:checked+label+.view .reading { background:var(--sand); border-color:var(--rust) }
+#c1:checked+label+.view .reading span { color:var(--rust) }
+details p,footer { margin:.7rem 0 }
+summary { font-weight:650; cursor:pointer }
+dd,code { margin:0; overflow-wrap:anywhere }
+table { width:100%; text-align:left; border-collapse:collapse; margin:.8rem 0 }
+th,td { padding:.5rem; border-bottom:1px solid var(--line) }
+@media(max-width:46rem) { .pair { grid-template-columns:1fr } .diagram { margin:.7rem 0 } }
+@media(max-width:29rem) { .group { padding:.3rem } label { flex:1 1 45%; font-size:.9rem; padding:.4rem } td,th { padding:.25rem; font-size:.85rem } }
+@media print { .view { display:block; break-inside:avoid } input,label { display:none } }
+</style></head><body><main>
+<header><b>Persistence</b><span>R5.7 &nbsp; / &nbsp; Partial evidence</span></header>
+<h1>When must 0 and 2 share a class?</h1>
+<p class="lead">We know that 1 must be separate from both neighbors. Could the neighbors be separate from each other too? Try limiting how many groups, or equivalence classes, are available.</p>
+<div class="facts"><span class="tag">Fixed evidence</span><b>0 ≠ 1</b><b>1 ≠ 2</b></div>
+<div class="panel"><fieldset><legend>Maximum number of classes</legend>
+<div class="controls">$panels</div></fieldset></div>
+<div class="panel"><h2>Compare the assumptions</h2>
+<table><thead><tr><th scope="col">Limit</th><th scope="col">Groupings left</th><th scope="col">0 and 2</th></tr></thead>
+<tbody><tr><th scope="row">None</th><td>2</td><td>Open</td></tr>
+<tr><th scope="row">3</th><td>2</td><td>Open</td></tr>
+<tr><th scope="row">2</th><td>1</td><td>Forced together</td></tr>
+<tr><th scope="row">1</th><td>0</td><td>No admissible grouping</td></tr></tbody></table>
+<p>Changing a constraint changes what is possible. It does not change what was observed.</p></div>
+<details><summary>Why are there only two groupings?</summary>
+<p>The model contains exactly three items. Item 1 cannot join either of the others. That leaves just two possibilities for 0 and 2. Renaming groups changes nothing.</p>
+<p>Equivalence closure alone leaves the pair open. The two groupings demonstrate this directly. A computation that simply returned “unknown” would not establish it.</p>
+<p>The Persistence class-limit scenario adds a maximum of two classes. The other limits here are comparisons over the same finite example. A limit of one contradicts the distinctions. An empty space does not establish that the endpoints are distinct.</p>
+<p>This page filters two explicit partitions. The formal results are recorded separately in the <a href="https://github.com/structural-explainability/se-theory-persistence/blob/main/reference/persistence-theorems.toml">Persistence theorem catalog</a> under <code>PS.THM.PATH_DISTINCT_FORCED_SAME</code> and <code>PS.THM.PATH_DISTINCT_NOT_REQUIRED</code>.</p>
+</details>
+$provenance
+<footer>Source · <a href="https://github.com/structural-explainability/se-theory-persistence/blob/main/src/se_theory_persistence/models/z3/scenarios/class_limit.toml">Persistence class-limit scenario</a></footer>
+</main></body></html>
