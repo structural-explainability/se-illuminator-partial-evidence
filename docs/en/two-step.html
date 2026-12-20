@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which step failed? · Operational Identity · Experiment 04</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#f6f8fb,#10151e);
+  --card: light-dark(#fff,#19212d);
+  --ink: light-dark(#172439,#eff4fc);
+  --muted: light-dark(#52637b,#b3c1d5);
+  --line: light-dark(#d9e0eb,#394759);
+  --blue: light-dark(#165bac,#91c6ff);
+  --ice: light-dark(#edf5ff,#183552);
+  --rust: light-dark(#a0390c,#ffb58d);
+  --sand: light-dark(#fff1e5,#462a20);
+}
+* { box-sizing:border-box }
+body { margin:0; font:1rem/1.5 system-ui,sans-serif; background:var(--paper); color:var(--ink) }
+main { margin:auto; max-width:68rem; padding:clamp(.85rem,3vw,2rem) }
+header,.bar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.5rem }
+header,.tag { font-size:.76rem; letter-spacing:.09em; font-weight:700; text-transform:uppercase; color:var(--muted) }
+header b,.tag,a { color:var(--blue) }
+h1 { margin:.55rem 0; font-size:clamp(1.65rem,3.6vw,2.45rem); line-height:1.14; letter-spacing:-.035em }
+h2,h3,p { margin:0 }
+h2 { font-size:1.15rem }
+h3 { font-size:1rem; margin:.8rem 0 .25rem }
+p { max-width:78ch }
+.lead { color:var(--muted); font-size:1.06rem }
+.panel,details { background:var(--card); border:1px solid var(--line); border-radius:.85rem; margin-top:1rem; padding:clamp(.9rem,2.5vw,1.5rem) }
+fieldset { margin:0; padding:0; min-width:0; border:0 }
+legend { font-weight:700; padding:0; margin-bottom:.6rem }
+.controls { display:flex; gap:.4rem; flex-wrap:wrap; align-items:center }
+label { display:flex; align-items:center; gap:.5rem; padding:.55rem .85rem; border:1px solid var(--line); border-radius:.55rem; cursor:pointer; font-weight:600; min-height:44px }
+input { position:absolute; opacity:0; width:1px; height:1px }
+input:checked+label { color:var(--blue); border-color:var(--blue); background:var(--ice); box-shadow:inset 0 0 0 1px var(--blue) }
+label::before { content:""; width:.65rem; height:.65rem; border:2px solid currentColor; border-radius:50% }
+input:checked+label::before { background:currentColor; box-shadow:inset 0 0 0 2px var(--ice) }
+input:focus-visible+label,summary:focus-visible,a:focus-visible { outline:3px solid var(--blue); outline-offset:3px }
+label:hover { border-color:var(--blue) }
+.view { display:none; flex-basis:100% }
+#recorded:checked~.recorded,#a:checked~.a,#b:checked~.b { display:block }
+.chain { display:grid; grid-template-columns:1fr 1.4fr 1fr 1.4fr 1fr; text-align:center; align-items:center; margin:1.4rem auto; max-width:52rem }
+.node,.edge { display:grid; justify-items:center; gap:.4rem; font-size:.88rem; color:var(--muted) }
+.node b { display:grid; place-items:center; width:3.65rem; height:3.65rem; border-radius:50%; background:var(--ice); color:var(--blue); font-size:1.65rem; border:2px solid }
+.middle b { border-style:dashed; background:var(--paper); color:var(--ink) }
+.edge { align-self:center; font-weight:600 }
+.edge i { width:100%; height:3px; background:currentColor; position:relative; margin:.45rem 0 }
+.edge i::after { content:""; position:absolute; right:0; top:-4px; border:6px solid transparent; border-left:10px solid currentColor; border-right:0 }
+.edge.unknown i { background:repeating-linear-gradient(90deg,currentColor 0 5px,transparent 5px 10px) }
+.edge.bad,.fail { color:var(--rust); font-weight:700 }
+.edge.same { color:var(--blue) }
+.reading { padding:.85rem 1rem; border-radius:.5rem; background:var(--paper); border-left:4px solid var(--blue) }
+.reading b { display:block; margin-bottom:.15rem }
+.view:not(.recorded) .reading { border-color:var(--rust); background:var(--sand) }
+.grid { display:grid; grid-template-columns:1.3fr 1fr; gap:1rem }
+table { border-collapse:collapse; width:100%; margin:.8rem 0; text-align:left; font-size:.94rem }
+th,td { padding:.75rem .5rem; border-bottom:1px solid var(--line) }
+thead { color:var(--muted); font-size:.85rem }
+td.fail { background:var(--sand) }
+main:has(#a:checked) tr.row-a,main:has(#b:checked) tr.row-b { outline:2px solid var(--blue); outline-offset:-2px }
+.note,small { color:var(--muted); font-size:.9rem }
+.result { padding:.9rem 0 }
+.result+.result { border-top:1px solid var(--line); padding-bottom:0 }
+.result b { display:block; font-size:1.15rem }
+summary { cursor:pointer; font-weight:650; padding:.3rem 0 }
+details p { margin-top:.6rem }
+dt,dd,code { overflow-wrap:anywhere; white-space:pre-wrap }
+dd { margin:0 0 .75rem }
+footer { margin:1rem 0; font-size:.9rem; color:var(--muted) }
+@media(max-width:49rem) { .grid { grid-template-columns:1fr; gap:0 } }
+@media(max-width:35rem) {
+  label { font-size:.9rem; padding:.5rem; flex:auto; justify-content:center }
+  .chain { grid-template-columns:1fr; gap:.6rem; margin:1rem auto }
+  .node,.edge { display:flex; align-items:center; gap:.7rem; width:100%; text-align:left }
+  .node b { width:2.6rem; height:2.6rem; font-size:1.2rem; order:-1 }
+  .edge i,.edge.unknown i { width:3px; height:2rem; margin:0 1.2rem; order:-1; background:currentColor }
+  .edge i::after { top:auto; bottom:0; right:-4px; border:6px solid transparent; border-top:10px solid currentColor; border-bottom:0 }
+  table { font-size:.82rem; table-layout:fixed; overflow-wrap:anywhere }
+  th,td { padding:.55rem .15rem }
+}
+@media(forced-colors:active) { input:checked+label { outline:2px solid Highlight } .edge i { background:CanvasText } }
+@media print { label,input { display:none } .view { display:block } .view,.panel { break-inside:avoid } }
+</style>
+</head>
+<body><main>
+<header><b>Operational Identity</b><span>Experiment 04 &nbsp; / &nbsp; Partial evidence</span></header>
+<h1>Can we know the audit failed without knowing where?</h1>
+<p class="lead">Three records are linked by two licensed steps. The audit requires the same value across each step. We know the endpoints differ. The middle value was never observed.</p>
+<section class="panel" aria-label="Explore the three records">
+<fieldset><legend>What if we knew the middle value?</legend>
+<div class="controls">
+<input type="radio" name="case" id="recorded" aria-describedby="read-recorded" checked><label for="recorded">Restore recorded view</label>
+<input type="radio" name="case" id="a" aria-describedby="read-a"><label for="a">Try A</label>
+<input type="radio" name="case" id="b" aria-describedby="read-b"><label for="b">Try B</label>
+<div class="view recorded">
+<div class="chain">
+<div class="node">Record 1<b>A</b>Observed</div><div class="edge unknown"><span>Step 1</span><i aria-hidden="true"></i><span>Unresolved</span></div>
+<div class="node middle">Record 2<b>?</b>Unobserved</div><div class="edge unknown"><span>Step 2</span><i aria-hidden="true"></i><span>Unresolved</span></div>
+<div class="node">Record 3<b>B</b>Observed</div>
+</div>
+<div class="reading" id="read-recorded"><b>Conclusion from recorded evidence · Audit fails</b>A and B differ. At least one step must change, but the observations do not identify it.</div>
+</div><div class="view a">
+<div class="chain">
+<div class="node">Record 1<b>A</b>Observed</div><div class="edge same"><span>Step 1</span><i aria-hidden="true"></i><span>Same</span></div>
+<div class="node middle">Record 2<b>A</b>Hypothetical</div><div class="edge bad"><span>Step 2</span><i aria-hidden="true"></i><span>Diverges</span></div>
+<div class="node">Record 3<b>B</b>Observed</div>
+</div>
+<div class="reading" id="read-a"><b>Hypothetical · Middle = A · Audit fails</b>Step 2 changes from A to B. Step 1 keeps the same value.</div>
+</div><div class="view b">
+<div class="chain">
+<div class="node">Record 1<b>A</b>Observed</div><div class="edge bad"><span>Step 1</span><i aria-hidden="true"></i><span>Diverges</span></div>
+<div class="node middle">Record 2<b>B</b>Hypothetical</div><div class="edge same"><span>Step 2</span><i aria-hidden="true"></i><span>Same</span></div>
+<div class="node">Record 3<b>B</b>Observed</div>
+</div>
+<div class="reading" id="read-b"><b>Hypothetical · Middle = B · Audit fails</b>Step 1 changes from A to B. Step 2 keeps the same value.</div>
+</div>
+</div></fieldset>
+</section>
+<div class="grid">
+<section class="panel"><h2 id="comparison">Compare both completions</h2>
+<table aria-labelledby="comparison">
+<thead><tr><th scope="col">Middle</th><th scope="col">Step 1</th><th scope="col">Step 2</th><th scope="col">Audit</th></tr></thead>
+<tbody><tr class="row-a"><th scope="row">A</th><td>Same</td><td class="fail">Diverges</td><td class="fail">Fails</td></tr><tr class="row-b"><th scope="row">B</th><td class="fail">Diverges</td><td>Same</td><td class="fail">Fails</td></tr></tbody></table>
+<p class="note">Experiment 04 restricts the middle record to A or B and admits both. These two rows cover that model. Selecting a row’s value above changes only the hypothetical view.</p>
+</section>
+<section class="panel"><h2>What can we conclude?</h2>
+<div class="result"><span class="tag">Audit · determined</span><b>2 of 2 completions fail</b>
+<p>Each has a step where the value changes. That step is a <strong>witness</strong> to failure.</p></div>
+<div class="result"><span class="tag">Location · undetermined</span><b>No single witness works in both</b>
+<p>Observing the middle record would locate the failure. Trying a value here adds no evidence.</p></div>
+</section></div>
+<details><summary>Why does “unknown” need a second check?</summary>
+<h3>What the computation settled</h3>
+<p>Experiment 04 reports that propagation detected the mismatch between the endpoints but returned “unknown” for each step. An unresolved computation alone cannot tell us whether the evidence determines the answer.</p>
+<h3>What the alternatives establish</h3>
+<p>Both rows agree with the recorded evidence and disagree about the failing step. This is mathematical underdetermination. Even a complete search cannot pick the actual step from these observations alone.</p>
+<h3>Scope of the result</h3>
+<p>The source reports a consistent model and no faithful completion. An empty admissible space would leave no cases to compare. It would establish neither an observed failure nor a passing audit.</p>
+<p>This page compares reported computational evidence for a finite example. It supplies no formal proof and runs no solver.</p>
+</details>
+<details><summary>Evidence and reproduction</summary>
+<p>Operational Identity · Experiment 04 · Retrospective</p><p>Each line in sequence.txt gives a possible middle value and its divergent step. The two lines transcribe the reported results for observed endpoints A and B.</p>
+<p>Generation details · SE Partial Evidence Illuminator 0.1.0</p>
+<h3>Supplied SHA-256 digests</h3><dl><dt>Input · sequence.txt</dt><dd><code>4fe593a2d84d1214c5b710866b39b07c9d9baaf9cd098875298e6d411f2fbf6e</code></dd><dt>Code · investigation.py</dt><dd><code>89aab70246dbedb91cbb1cbc92552b7bd00a2209d7d4885e0146ea550e334537</code></dd><dt>Code · two_step.html</dt><dd><code>d0d1abdf23b97eab038223f09389514038915f5932ab16e90bcb5ae866fd9555</code></dd></dl>
+<h3>Reproduce</h3><code>se-illuminator-partial-evidence --example investigation.html</code></details>
+<footer>Source · <a href="https://github.com/structural-explainability/se-theory-operational-identity/blob/main/src/se_theory_operational_identity/models/refinery/README.md#experiment-04-audits-on-partial-and-proposed-surfaces">Operational Identity, Experiment 04</a> · Retrospective audit</footer>
+</main></body></html>

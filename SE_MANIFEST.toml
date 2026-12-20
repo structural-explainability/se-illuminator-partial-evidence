@@ -1,0 +1,90 @@
+# ============================================================
+# SE_MANIFEST.toml (Repository Declaration)
+# ============================================================
+# validate with:
+# uvx se-manifest-schema validate-manifest --strict
+
+schema = "se-manifest-schema"
+schema_version = "0.7.0"
+schema_url = "https://raw.githubusercontent.com/structural-explainability/se-manifest-schema/main/manifest-schema.toml"
+
+# === Framework Context ===
+
+[meta]
+framework = "Structural Explainability"
+framework_url = "https://github.com/structural-explainability"
+purpose = "Declares this repository's role in the Structural Explainability ecosystem."
+
+# === Repository Identity ===
+
+[repository]
+organization = "structural-explainability"
+name = "se-illuminator-partial-evidence"
+class = "illuminator"
+kind = "partial-evidence"
+status = "active"
+since = "2026"
+summary = "Investigate which conclusions and witnesses persist across admissible completions of partial evidence."
+
+# === Layer Position ===
+
+[layer]
+space = "research"
+role = "illuminator"
+
+# === Dependency Declarations ===
+
+[depends]
+required = ["se-illumination-kit"]
+optional = []
+
+# === Provided Artifacts ===
+
+[provides]
+artifacts = []
+
+# === Scope ===
+
+[scope]
+includes = [
+    "comparison of supplied admissible completions",
+    "inspection of divergence witnesses and their intersection",
+    "standalone interactive investigations of partial evidence",
+]
+
+excludes = [
+    "domain definitions and scientific semantics",
+    "evidence generation",
+    "domain calculations and model execution",
+    "selection of assumptions and evaluation criteria",
+    "formal proofs",
+    "scientific interpretation and recommendations",
+    "universal scientific evidence schema",
+    "manifest schema authority",
+    "manifest validation rule ownership",
+    "claims of truth, correctness, legitimacy, obligation, or enforcement",
+]
+
+# === Validation ===
+
+[validation]
+entrypoint = "uvx se-manifest-schema validate-manifest"
+strict_entrypoint = "uvx se-manifest-schema validate-manifest --strict"
+tag_entrypoint = "uvx se-manifest-schema check-version --require-tag"
+
+# === Governance ===
+
+[naming]
+pattern = "se-illuminator-partial-evidence"
+
+[governance]
+authority = "structural-explainability"
+
+# === External references ===
+
+[citation]
+cff = "CITATION.cff"
+preferred = "software"
+
+[traceability]
+identifier_map = "none"
