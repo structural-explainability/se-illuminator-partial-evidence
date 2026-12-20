@@ -33,19 +33,19 @@ It passes through a distribution center and arrives at its destination damaged.
 
 The inspection record from the distribution center is missing.
 
-| Inspection point | Recorded condition |
-| --- | --- |
-| Warehouse | Undamaged |
-| Distribution center | Unknown |
-| Destination | Damaged |
+| Inspection point    | Recorded condition |
+| ------------------- | ------------------ |
+| Warehouse           | Undamaged          |
+| Distribution center | Unknown            |
+| Destination         | Damaged            |
 
 Assuming the inspections are accurate and the package remains damaged
 once damaged, two possibilities remain.
 
-| Condition at distribution center | When did the damage occur? |
-| --- | --- |
-| Undamaged | Between the distribution center and the destination. |
-| Damaged | Between the warehouse and the distribution center. |
+| Condition at distribution center | When did the damage occur?                           |
+| -------------------------------- | ---------------------------------------------------- |
+| Undamaged                        | Between the distribution center and the destination. |
+| Damaged                          | Between the warehouse and the distribution center.   |
 
 The damage is established.
 Where it occurred remains undetermined.
