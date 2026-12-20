@@ -11,7 +11,7 @@ An omitted possibility can change both conclusions.
 A missing witness set and an empty set have different meanings.
 Supply an empty set only when the completion has no divergence witness.
 
-## Reading the three-record investigation
+## Reading the Three-Record Investigation
 
 The source reports an unresolved propagation result for each step.
 That computational result alone leaves open whether a more complete calculation would identify the failing step.
