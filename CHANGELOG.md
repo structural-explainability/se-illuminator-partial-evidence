@@ -12,7 +12,7 @@ The format is based on **[Keep a Changelog](https://keepachangelog.com/en/1.1.0/
 
 ### Added
 
-- Persistence R5.7 investigation with four class limits, an accessible comparison table, and a standalone HTML export via `--class-limit`.
+- [Persistence R5.7 investigation](https://structural-explainability.github.io/se-illuminator-partial-evidence/en/class-limit.html) with four class limits, an accessible comparison table, and a standalone HTML export via `--class-limit`.
 
 ---
 

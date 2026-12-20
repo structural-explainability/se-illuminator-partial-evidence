@@ -19,9 +19,18 @@
 > Investigate which conclusions and witnesses persist
 > across admissible completions of partial evidence.
 
+Try both investigations in a browser without installing Python.
+
+- [Change the missing value and see which step diverges](https://structural-explainability.github.io/se-illuminator-partial-evidence/en/two-step.html)
+- [Change the class limit and see when two items must stay together](https://structural-explainability.github.io/se-illuminator-partial-evidence/en/class-limit.html)
+
 ## Operational Identity · Experiment 04
 
 Can we know a step diverges without knowing which step?
+
+| Middle value A | Middle value B |
+| --- | --- |
+| [![A to A to B. The second step changes.](https://raw.githubusercontent.com/structural-explainability/se-illuminator-partial-evidence/main/docs/en/assets/screenshots/two-step-middle-a.png)](https://structural-explainability.github.io/se-illuminator-partial-evidence/en/two-step.html) | [![A to B to B. The first step changes.](https://raw.githubusercontent.com/structural-explainability/se-illuminator-partial-evidence/main/docs/en/assets/screenshots/two-step-middle-b.png)](https://structural-explainability.github.io/se-illuminator-partial-evidence/en/two-step.html) |
 
 Consider three records in sequence.
 The first has value A, the last has value B, and the middle value is unobserved.
@@ -43,6 +52,10 @@ The failure is determined, while the failing step remains undetermined until the
 ## Persistence · R5.7
 
 When must 0 and 2 share a class?
+
+| At most 2 classes | At most 3 classes |
+| --- | --- |
+| [![Items 0 and 2 must share a class.](https://raw.githubusercontent.com/structural-explainability/se-illuminator-partial-evidence/main/docs/en/assets/screenshots/class-limit-2.png)](https://structural-explainability.github.io/se-illuminator-partial-evidence/en/class-limit.html) | [![Items 0 and 2 can belong to separate classes.](https://raw.githubusercontent.com/structural-explainability/se-illuminator-partial-evidence/main/docs/en/assets/screenshots/class-limit-3.png)](https://structural-explainability.github.io/se-illuminator-partial-evidence/en/class-limit.html) |
 
 Item 1 must be separate from both neighbors.
 Change the maximum number of classes to see when the neighbors must be grouped together and when no grouping is possible.

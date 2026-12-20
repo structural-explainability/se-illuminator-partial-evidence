@@ -13,6 +13,10 @@ Investigate which conclusions and witnesses persist across admissible completion
 
 > Can we know a step diverges without knowing which step?
 
+| Middle value A | Middle value B |
+| --- | --- |
+| [![A to A to B. The second step changes.](assets/screenshots/two-step-middle-a.png)](two-step.html) | [![A to B to B. The first step changes.](assets/screenshots/two-step-middle-b.png)](two-step.html) |
+
 Consider three records in sequence.
 The first has value A, the last has value B, and the middle value is unobserved.
 If the middle value must be A or B, one step always changes.
@@ -33,6 +37,10 @@ The failure is determined, while the failing step remains undetermined until the
 ## Persistence
 
 > When must 0 and 2 share a class?
+
+| At most 2 classes | At most 3 classes |
+| --- | --- |
+| [![Items 0 and 2 must share a class.](assets/screenshots/class-limit-2.png)](class-limit.html) | [![Items 0 and 2 can belong to separate classes.](assets/screenshots/class-limit-3.png)](class-limit.html) |
 
 Item 1 must be separate from 0 and 2.
 Try the [class-limit investigation](class-limit.html) with at most two classes, then with just one.
