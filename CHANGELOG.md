@@ -60,8 +60,10 @@ uvx pup-clean@latest
 uvx pup-clean@latest --delete
 npx markdownlint-cli2 --fix
 
-# check complexity; no output is good
-uvx radon cc src/se_illuminator_partial_evidence -s -a -n C
+# check complexity; no output is good C or below is good
+uvx radon cc src -s -a -n C
+uvx radon cc src -s -a
+uvx radon mi src -s
 ```
 
 GitHub Actions updates and pinning to specific vx.y.z SHAs are required.
